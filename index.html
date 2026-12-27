@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dernier Quart, un jeu pour Mega Drive</title>
-<meta name="description" content="Un accident est arrivé à bord de l'Aphélie. Tu peux revoir les huit dernières minutes, autant de fois que tu veux. Un jeu sur cartouche pour console Mega Drive.">
+<meta name="description" content="Ils sont cinq à bord de l'Aphélie. Tu viens d'arriver. Va dire bonjour. Un jeu sur cartouche pour console Mega Drive.">
 <meta name="theme-color" content="#070918">
 <link rel="canonical" href="https://kenny-caldieraro.github.io/dernier-quart/">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <link rel="icon" href="img/icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preload" href="polices/Federo-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?2">
+<link rel="stylesheet" href="css/site.css?3">
 <script>document.documentElement.className = "js"</script>
 </head>
 <body>
@@ -46,10 +46,10 @@
 <section class="histoire" id="histoire" data-lieu="PONT DE VERRE">
   <picture><source srcset="img/pont.avif" type="image/avif"><img src="img/pont.webp" width="2000" height="1157" loading="lazy" alt="Un couloir de verre à bord du vaisseau. L’étoile brille derrière les vitres."></picture>
   <div class="texte">
-    <h2>Un accident est arrivé à bord de l’Aphélie.</h2>
-    <p>Tu peux revoir les huit dernières minutes, autant de fois que tu veux.</p>
-    <p>Cinq personnes étaient réveillées. <span class="lie">Suis-les</span>, <span class="lie">parle-leur</span>, fouille le vaisseau.</p>
-    <p>Trouve ce qui s’est passé.</p>
+    <h2>Ils sont cinq à bord de l’Aphélie.</h2>
+    <p>Tu viens d’arriver. Va dire bonjour.</p>
+    <p><span class="lie">Suis-les</span>, <span class="lie">parle-leur</span>, fouille partout.</p>
+    <p>Et ne réveille pas les 4 012 autres.</p>
   </div>
 </section>
 
@@ -63,13 +63,13 @@
     <div class="extraits" role="group" aria-label="Extraits du jeu">
       <button type="button" data-film="visite" aria-pressed="true"><b>Visiter</b><span>Le vaisseau est à toi. Tu vas où tu veux.</span><i></i></button>
       <button type="button" data-film="parler" aria-pressed="false"><b>Parler</b><span>Chacun a des choses à dire.</span><i></i></button>
-      <button type="button" data-film="lumiere" aria-pressed="false"><b>Rester à l’ombre</b><span>La lumière brûle. Si tu y restes trop longtemps, tout recommence.</span><i></i></button>
+      <button type="button" data-film="lumiere" aria-pressed="false"><b>Rester à l’ombre</b><span>De près, la lumière de l’étoile brûle.</span><i></i></button>
     </div>
   </div>
 </section>
 
 <section class="equipage" id="equipage" data-lieu="QUARTIERS">
-  <h2>Ils sont cinq</h2>
+  <h2>L’équipage</h2>
   <div class="bande" tabindex="0" role="region" aria-label="L’équipage">
     <div class="groupe">
       <picture><source srcset="img/equipage.avif" type="image/avif"><img src="img/equipage.webp" width="2000" height="1112" loading="lazy" alt="Irène, Tomasz, Lise, Noor et Anselme, devant l’ombrelle et l’étoile."></picture>
@@ -149,7 +149,7 @@
   <div class="reprise">
     <div class="dialogue">
       <img src="img/vaisseau.webp" width="288" height="288" loading="lazy" alt="">
-      <div><p class="qui">VAISSEAU</p><p>On reprend. Eux ne se souviennent de rien.</p><button type="button" id="reprendre">Recommencer</button></div>
+      <div><p class="qui">VAISSEAU</p><p>Tu es encore là ? Ils t’attendent.</p><button type="button" id="reprendre">Remonter</button></div>
     </div>
   </div>
   </div>
@@ -160,11 +160,10 @@
 </section>
 </main>
 
-<div class="bas" aria-hidden="true"><span id="h-lieu">GALERIE</span><span id="h-tour">N.1</span><span id="h-temps">8:00</span></div>
+<div class="bas" aria-hidden="true"><span id="h-lieu">GALERIE</span><span id="h-temps">8:00</span></div>
 <button class="son coin" type="button" aria-pressed="false" aria-label="Couper la musique"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="lire" d="M5 3l12 7-12 7z"/><path class="stop" d="M4 4h12v12H4z"/></svg></button>
-<div class="eclair" id="eclair" aria-hidden="true"></div>
 <audio id="musique" src="son/titre.m4a" preload="none" loop></audio>
 <script src="js/ombrelle.js" defer></script>
-<script src="js/site.js" defer></script>
+<script src="js/site.js?2" defer></script>
 </body>
 </html>

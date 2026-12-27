@@ -108,8 +108,8 @@
     for (var x = 0; x < n; x++) { var u = x / n, v = Math.sin(u * 5.1 + .6) * .3 + Math.sin(u * 13 + 2) * .16 + .5, h = Math.round(borne(v * k / 40 * 1.05, .05, 1) * m); h -= h % 2; mc.fillStyle = "#e58a55"; mc.fillRect(x, m - h - 2, 1, 2); mc.fillStyle = "#f6dfa6"; mc.fillRect(x, m - h, 1, h); }
   }
 
-  /* ---- la ligne du bas : l'endroit, le tour, le temps */
-  var hl = $("#h-lieu"), ht = $("#h-temps"), hn = $("#h-tour"), parts = $$("[data-lieu]"), tour = 1, attend = false;
+  /* ---- la ligne du bas : l'endroit, le temps */
+  var hl = $("#h-lieu"), ht = $("#h-temps"), parts = $$("[data-lieu]"), attend = false;
   function defile() {
     attend = false; var y = scrollY, fin = jour.offsetTop - innerHeight * .45, s = Math.ceil(480 * (1 - borne(y / fin, 0, 1))); ht.textContent = Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2);
     var m = y + innerHeight * .5, p = parts[0]; parts.forEach(function (q) { if (q.offsetTop <= m) p = q; }); var l = p.dataset.lieu;
@@ -119,11 +119,6 @@
   addEventListener("scroll", function () { if (!attend) { attend = true; requestAnimationFrame(defile); } }, { passive: true });
   addEventListener("resize", function () { ici = -1; carre(); defile(); }); addEventListener("load", defile); defile();
 
-  /* ---- on reprend */
-  var eclair = $("#eclair");
-  function debut() { scrollTo({ top: 0, behavior: "instant" }); hn.textContent = "N." + (++tour); but = angle = 0; t0 = performance.now(); relance(); defile(); $("#debut .son").focus({ preventScroll: true }); }
-  $("#reprendre").addEventListener("click", function () {
-    if (calme.matches || !eclair.animate) return debut();
-    eclair.style.visibility = "visible"; eclair.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, fill: "forwards", easing: "steps(8)" }).onfinish = function () { debut(); eclair.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 350, fill: "forwards", easing: "steps(8)" }).onfinish = function () { eclair.style.visibility = ""; }; };
-  });
+  /* ---- on remonte à bord */
+  $("#reprendre").addEventListener("click", function () { scrollTo({ top: 0, behavior: calme.matches ? "instant" : "smooth" }); but = angle = 0; t0 = performance.now(); relance(); $("#debut .son").focus({ preventScroll: true }); });
 })();
