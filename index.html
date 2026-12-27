@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dernier Quart, un jeu pour Mega Drive</title>
+<meta name="description" content="Un accident est arrivé à bord de l'Aphélie. Tu peux revoir les huit dernières minutes, autant de fois que tu veux. Un jeu sur cartouche pour console Mega Drive.">
+<meta name="theme-color" content="#070918">
+<link rel="canonical" href="https://kenny-caldieraro.github.io/dernier-quart/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Dernier Quart">
+<meta property="og:title" content="Dernier Quart">
+<meta property="og:description" content="Huit minutes avant la lumière. Un jeu sur cartouche pour console Mega Drive.">
+<meta property="og:url" content="https://kenny-caldieraro.github.io/dernier-quart/">
+<meta property="og:image" content="https://kenny-caldieraro.github.io/dernier-quart/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le logo de Dernier Quart devant une ombrelle géante qui cache une étoile">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="polices/Federo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.className = "js"</script>
+</head>
+<body>
+<a class="saut" href="#histoire">Aller au contenu</a>
+
+<main>
+<section class="galerie" id="debut" data-lieu="GALERIE">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <noscript><img class="secours" src="img/affiche.webp" alt=""></noscript>
+  <div class="ouverture">
+    <h1><picture><source srcset="img/logo.avif" type="image/avif"><img src="img/logo.webp" width="960" height="512" alt="Dernier Quart" fetchpriority="high"></picture></h1>
+    <div class="accroche">
+      <p class="grand">Huit minutes avant la lumière.</p>
+      <p>Un jeu sur cartouche, pour console Mega Drive.</p>
+      <button class="son" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="lire" d="M5 3l12 7-12 7z"/><path class="stop" d="M4 4h12v12H4z"/></svg><span>Écouter la musique</span></button>
+    </div>
+  </div>
+  <p class="geste" id="geste">Fais glisser pour tourner l’ombrelle</p>
+</section>
+
+<section class="histoire" id="histoire" data-lieu="PONT DE VERRE">
+  <picture><source srcset="img/pont.avif" type="image/avif"><img src="img/pont.webp" width="2000" height="1157" loading="lazy" alt="Un couloir de verre à bord du vaisseau. L’étoile brille derrière les vitres."></picture>
+  <div class="texte">
+    <h2>Un accident est arrivé à bord de l’Aphélie.</h2>
+    <p>Tu peux revoir les huit dernières minutes, autant de fois que tu veux.</p>
+    <p>Cinq personnes étaient réveillées. <span class="lie">Suis-les</span>, <span class="lie">parle-leur</span>, fouille le vaisseau.</p>
+    <p>Trouve ce qui s’est passé.</p>
+  </div>
+</section>
+
+<section class="jeu" id="jeu" data-lieu="SERRE">
+  <div class="cadre">
+    <video id="ecran" width="640" height="448" muted playsinline preload="none" poster="img/visite.webp" aria-label="Extrait du jeu"></video>
+    <button class="pause" type="button" aria-pressed="false">Pause</button>
+  </div>
+  <div class="cote">
+    <h2>Le jeu</h2>
+    <div class="extraits" role="group" aria-label="Extraits du jeu">
+      <button type="button" data-film="visite" aria-pressed="true"><b>Visiter</b><span>Le vaisseau est à toi. Tu vas où tu veux.</span><i></i></button>
+      <button type="button" data-film="parler" aria-pressed="false"><b>Parler</b><span>Chacun a des choses à dire.</span><i></i></button>
+      <button type="button" data-film="lumiere" aria-pressed="false"><b>Rester à l’ombre</b><span>La lumière brûle. Si tu y restes trop longtemps, tout recommence.</span><i></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="equipage" id="equipage" data-lieu="QUARTIERS">
+  <h2>Ils sont cinq</h2>
+  <div class="bande" tabindex="0" role="region" aria-label="L’équipage">
+    <div class="groupe">
+      <picture><source srcset="img/equipage.avif" type="image/avif"><img src="img/equipage.webp" width="2000" height="1112" loading="lazy" alt="Irène, Tomasz, Lise, Noor et Anselme, devant l’ombrelle et l’étoile."></picture>
+      <ul>
+        <li><h3>Irène</h3><p class="role">commandante</p><p>Elle ne dort pas beaucoup.</p></li>
+        <li><h3>Tomasz</h3><p class="role">navigateur</p><p>C’est aussi lui qui fait la cuisine.</p></li>
+        <li><h3>Lise</h3><p class="role">botaniste</p><p>Fais attention à ses tomates.</p></li>
+        <li><h3>Noor</h3><p class="role">médecin</p><p>Elle reçoit sur rendez-vous.</p></li>
+        <li><h3>Anselme</h3><p class="role">mécanicien</p><p>On l’entend siffler de loin.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="vaisseau" id="vaisseau" data-lieu="PASSERELLE">
+  <div class="colle">
+    <h2>Dix-sept lieux</h2>
+    <div class="plan" id="plan" role="img" aria-label="Le plan du vaisseau, vu de dessus">
+      <div class="feuille" id="feuille"></div>
+    </div>
+    <div class="lieu" aria-hidden="true"><p class="nom" id="nom">Passerelle</p><p id="mot">Le poste de pilotage.</p></div>
+    <ol class="invisible" id="lieux"></ol>
+  </div>
+</section>
+
+<section class="boite" id="boite" data-lieu="RÉSERVE">
+  <picture class="table"><source srcset="img/table.avif" type="image/avif"><img src="img/table.webp" width="2000" height="1438" loading="lazy" alt=""></picture>
+  <div class="tete">
+    <h2>La boîte</h2>
+    <p>Une vraie cartouche, une notice de 24 pages et un poster du vaisseau.</p>
+  </div>
+  <div class="tourne" id="tourne" tabindex="0" role="img" aria-label="La boîte du jeu. Fais-la glisser, ou utilise les flèches, pour la retourner.">
+    <div class="objet" id="objet">
+      <div class="face av"><picture><source srcset="img/boite_face.avif" type="image/avif"><img src="img/boite_face.webp" width="861" height="1197" loading="lazy" alt="" draggable="false"></picture></div>
+      <div class="face ar"><picture><source srcset="img/boite_dos.avif" type="image/avif"><img src="img/boite_dos.webp" width="861" height="1197" loading="lazy" alt="" draggable="false"></picture></div>
+      <div class="face tr"><picture><source srcset="img/boite_tranche.avif" type="image/avif"><img src="img/boite_tranche.webp" width="168" height="1197" loading="lazy" alt="" draggable="false"></picture></div>
+      <div class="face dr"></div><div class="face ha"></div><div class="face ba"></div>
+    </div>
+  </div>
+  <p class="aide">Fais glisser pour la retourner</p>
+</section>
+
+<section class="dedans" data-lieu="BIBLIOTHÈQUE">
+  <figure class="cartouche">
+    <div class="coque"><picture><source srcset="img/etiquette.avif" type="image/avif"><img src="img/etiquette.webp" width="740" height="675" loading="lazy" alt="La cartouche du jeu et son étiquette"></picture></div>
+    <figcaption>La cartouche</figcaption>
+  </figure>
+  <figure class="notice">
+    <div class="pages" tabindex="0" role="region" aria-label="Pages de la notice">
+      <picture><source srcset="img/notice_14.avif" type="image/avif"><img src="img/notice_14.webp" width="1500" height="432" loading="lazy" alt="Double page de la notice : l’équipage"></picture>
+      <picture><source srcset="img/notice_6.avif" type="image/avif"><img src="img/notice_6.webp" width="1500" height="432" loading="lazy" alt="Double page de la notice : les commandes"></picture>
+      <picture><source srcset="img/notice_12.avif" type="image/avif"><img src="img/notice_12.webp" width="1500" height="432" loading="lazy" alt="Double page de la notice : la lumière"></picture>
+      <picture><source srcset="img/notice_18.avif" type="image/avif"><img src="img/notice_18.webp" width="1500" height="432" loading="lazy" alt="Double page de la notice : le plan du vaisseau"></picture>
+    </div>
+    <figcaption>La notice</figcaption>
+  </figure>
+  <figure class="poster">
+    <a href="img/poster.webp" aria-label="Voir le poster en grand"><picture><source srcset="img/poster.avif" type="image/avif"><img src="img/poster.webp" width="2000" height="1414" loading="lazy" alt="Le poster : plan général de l’Aphélie, avec de la place pour prendre des notes"></picture></a>
+    <figcaption>Le poster</figcaption>
+  </figure>
+</section>
+
+<section class="jour" id="infos" data-lieu="SOUTE">
+  <canvas id="marches" aria-hidden="true"></canvas>
+  <div class="fin">
+  <div class="infos">
+    <h2>Bon à savoir</h2>
+    <ul>
+      <li>Pour console Mega Drive</li>
+      <li>1 joueur</li>
+      <li>Textes en français</li>
+      <li>La partie se sauvegarde toute seule</li>
+      <li>Conseillé dès 12 ans</li>
+    </ul>
+    <p class="vente">Le jeu sera vendu en édition collector, sur des événements.</p>
+  </div>
+  <div class="reprise">
+    <div class="dialogue">
+      <img src="img/vaisseau.webp" width="288" height="288" loading="lazy" alt="">
+      <div><p class="qui">VAISSEAU</p><p>On reprend. Eux ne se souviennent de rien.</p><button type="button" id="reprendre">Recommencer</button></div>
+    </div>
+  </div>
+  </div>
+  <footer>
+    <p>Édité par Kenny Caldieraro<br><a href="mailto:contact@webplayground.fr">contact@webplayground.fr</a><br>© 2027 Kenny Caldieraro</p>
+    <p>Produit indépendant, ni édité ni approuvé par Sega.<br>Mega Drive est une marque de Sega.<br>Site hébergé par GitHub, 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  </footer>
+</section>
+</main>
+
+<div class="bas" aria-hidden="true"><span id="h-lieu">GALERIE</span><span id="h-tour">N.1</span><span id="h-temps">8:00</span></div>
+<button class="son coin" type="button" aria-pressed="false" aria-label="Couper la musique"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="lire" d="M5 3l12 7-12 7z"/><path class="stop" d="M4 4h12v12H4z"/></svg></button>
+<div class="eclair" id="eclair" aria-hidden="true"></div>
+<audio id="musique" src="son/titre.m4a" preload="none" loop></audio>
+<script src="js/ombrelle.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
