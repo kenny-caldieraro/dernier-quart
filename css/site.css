@@ -173,3 +173,4 @@ footer{max-width:calc(1240px + 2*var(--bord));margin:0 auto;padding:0 var(--bord
 @media(max-height:520px) and (orientation:landscape){.accroche .grand{font-size:1.3rem}.geste{display:none}.accroche .son{margin-top:8px}}
 .lie{white-space:nowrap}
 @media(max-width:759px){.table img{filter:brightness(.72)}}
+footer a{color:inherit;text-underline-offset:3px}
