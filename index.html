@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dernier Quart, un jeu pour Mega Drive</title>
-<meta name="description" content="Ils sont cinq à bord de l'Aphélie. Tu viens d'arriver. Va dire bonjour. Un jeu sur cartouche pour console Mega Drive.">
+<meta name="description" content="Ils sont cinq à bord de l'Aphélie. Tu viens de te réveiller. Va les trouver. Un jeu sur cartouche pour console Mega Drive.">
 <meta name="theme-color" content="#070918">
 <link rel="canonical" href="https://kenny-caldieraro.github.io/dernier-quart/">
 <meta property="og:type" content="website">
@@ -47,9 +47,9 @@
   <picture><source srcset="img/pont.avif" type="image/avif"><img src="img/pont.webp" width="2000" height="1157" loading="lazy" alt="Un couloir de verre à bord du vaisseau. L’étoile brille derrière les vitres."></picture>
   <div class="texte">
     <h2>Ils sont cinq à bord de l’Aphélie.</h2>
-    <p>Tu viens d’arriver. Va dire bonjour.</p>
+    <p>Tu viens de te réveiller. Va les trouver.</p>
     <p><span class="lie">Suis-les</span>, <span class="lie">parle-leur</span>, fouille partout.</p>
-    <p>Et ne réveille pas les 4 012 autres.</p>
+    <p>Et ne réveille pas les dormeurs.</p>
   </div>
 </section>
 
@@ -62,8 +62,9 @@
     <h2>Le jeu</h2>
     <div class="extraits" role="group" aria-label="Extraits du jeu">
       <button type="button" data-film="visite" aria-pressed="true"><b>Visiter</b><span>Le vaisseau est à toi. Tu vas où tu veux.</span><i></i></button>
-      <button type="button" data-film="parler" aria-pressed="false"><b>Parler</b><span>Chacun a des choses à dire.</span><i></i></button>
+      <button type="button" data-film="parler" aria-pressed="false"><b>Parler</b><span>Choisis ce que tu leur dis.</span><i></i></button>
       <button type="button" data-film="lumiere" aria-pressed="false"><b>Rester à l’ombre</b><span>De près, la lumière de l’étoile brûle.</span><i></i></button>
+      <button type="button" data-film="dehors" aria-pressed="false"><b>Sortir</b><span>Dehors, au bout d’un câble.</span><i></i></button>
     </div>
   </div>
 </section>
@@ -86,7 +87,7 @@
 
 <section class="vaisseau" id="vaisseau" data-lieu="PASSERELLE">
   <div class="colle">
-    <h2>Dix-sept lieux</h2>
+    <h2>Dix-huit lieux</h2>
     <div class="plan" id="plan" role="img" aria-label="Le plan du vaisseau, vu de dessus">
       <div class="feuille" id="feuille"></div>
     </div>
@@ -149,7 +150,7 @@
   <div class="reprise">
     <div class="dialogue">
       <img src="img/vaisseau.webp" width="288" height="288" loading="lazy" alt="">
-      <div><p class="qui">VAISSEAU</p><p>Tu es encore là ? Ils t’attendent.</p><button type="button" id="reprendre">Remonter</button></div>
+      <div><p class="qui">VAISSEAU</p><p>Tu es encore là ? Reviens à bord.</p><button type="button" id="reprendre">Remonter</button></div>
     </div>
   </div>
   </div>
@@ -164,6 +165,6 @@
 <button class="son coin" type="button" aria-pressed="false" aria-label="Couper la musique"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="lire" d="M5 3l12 7-12 7z"/><path class="stop" d="M4 4h12v12H4z"/></svg></button>
 <audio id="musique" src="son/titre.m4a" preload="none" loop></audio>
 <script src="js/ombrelle.js" defer></script>
-<script src="js/site.js?2" defer></script>
+<script src="js/site.js?3" defer></script>
 </body>
 </html>
